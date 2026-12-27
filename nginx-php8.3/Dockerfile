@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 
 LABEL version="15.6.1" \
       maintainer="wang@rehiy.com"
