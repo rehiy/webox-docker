@@ -9,13 +9,14 @@ Webox (`web-box`) — 基于 Alpine Linux 的 LNMP 集成容器，内置 MariaDB
 | 标签 | 组件 | 基础镜像 |
 |---|---|---|
 | `edge` | nginx + php8.5 + mariadb + redis（随 edge 仓库更新） | `alpine:edge` |
-| `latest` | nginx 1.30 + php8.5 + mariadb 11.8 + redis 8.8 | `alpine:3.24` |
+| `latest` | nginx 1.30 + php8.5 + mariadb 11.8 + redis 8.8 | `alpine:3.25` |
 | `legal-php7` | nginx 1.20 + php7.4 + mariadb 10.6 + redis 6.2 | — |
 
 ## 轻量标签
 
 | 标签 | 组件 |
 |---|---|
+| `nginx-php8.6-testing` | nginx + php8.6（edge/testing，仅试验） |
 | `nginx-php8.5` | nginx 1.30 + php8.5 |
 | `nginx-php8.4` | nginx 1.30 + php8.4 |
 | `nginx-php8.3` | nginx 1.30 + php8.3 |
@@ -31,9 +32,9 @@ Webox (`web-box`) — 基于 Alpine Linux 的 LNMP 集成容器，内置 MariaDB
 
 ## 版本维护
 
-PHP 8.1 及以下标签仅用于历史兼容，PHP 和对应的旧 Alpine 分支均已结束常规维护。PHP 8.2 的官方安全支持于 2026-12-31 结束。当前主线使用 PHP 8.5。
+PHP 8.1 及以下标签仅用于历史兼容，PHP 和对应的旧 Alpine 分支均已结束常规维护。PHP 8.2 的官方安全支持于 2026-12-31 结束。当前主线使用 PHP 8.5。PHP 8.6 仅提供独立试验标签，不改变默认别名。受维护镜像固定 webox-alpine 源码提交，每周刷新 Alpine 基础镜像和软件包。
 
-完整的组件版本、镜像发布时间与新增标签建议见 [版本检查](docs/version-audit.md)。表中的组件取自对应 Alpine 仓库；Docker Hub 实际发布状态需单独核对。
+完整的组件版本和维护范围见 [版本检查](docs/version-audit.md)。表中的组件取自对应 Alpine 仓库；Docker Hub 实际发布状态需单独核对。
 
 ## 快速开始
 

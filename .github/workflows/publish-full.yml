@@ -39,12 +39,14 @@ jobs:
           context: ./${{ matrix.image }}
           push: true
           pull: true
+          no-cache: true
           platforms: linux/amd64,linux/arm64,linux/arm/v7
           tags: rehiy/webox:${{ matrix.image }}
       - name: Check out component smoke tests
         uses: actions/checkout@v7.0.1
         with:
           repository: rehiy/webox-alpine
+          ref: ee34e8702c1e0661badb18016500969e800df6ed
           path: component-source
       - name: Verify published image
         env:

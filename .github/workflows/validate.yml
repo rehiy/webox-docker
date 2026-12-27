@@ -33,6 +33,7 @@ jobs:
           - nginx-php8.3
           - nginx-php8.4
           - nginx-php8.5
+          - nginx-php8.6-testing
           - slim
     steps:
       - uses: actions/checkout@v7.0.1
@@ -43,4 +44,6 @@ jobs:
         with:
           context: ./${{ matrix.image }}
           push: false
-          platforms: linux/amd64,linux/arm64,linux/arm
+          pull: true
+          no-cache: true
+          platforms: linux/amd64,linux/arm64,linux/arm/v7

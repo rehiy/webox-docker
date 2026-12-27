@@ -2,6 +2,8 @@ name: Webox nginx-php8.4 Image CI
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '28 2 * * 0'
   push:
     branches: [master]
     paths:
@@ -34,5 +36,7 @@ jobs:
         with:
           context: ./nginx-php8.4
           push: true
-          platforms: linux/amd64,linux/arm64,linux/arm
+          pull: true
+          no-cache: true
+          platforms: linux/amd64,linux/arm64,linux/arm/v7
           tags: rehiy/webox:nginx-php8.4

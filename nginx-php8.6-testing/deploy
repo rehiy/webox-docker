@@ -1,0 +1,16 @@
+#!/bin/sh -e
+#
+
+set -e
+
+cd /tmp
+
+wget -O webox-alpine.tar.gz "https://github.com/rehiy/webox-alpine/archive/${WEBOX_ALPINE_REF}.tar.gz"
+mkdir webox-alpine
+tar xzf webox-alpine.tar.gz -C webox-alpine --strip-components=1
+
+cd webox-alpine
+sh install wkit-container crond nginx nginx-php php8.6
+
+cd /tmp
+rm -rf /tmp/*
