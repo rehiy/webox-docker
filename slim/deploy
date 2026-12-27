@@ -5,10 +5,11 @@ set -e
 
 cd /tmp
 
-wget https://github.com/rehiy/webox-alpine/archive/refs/heads/master.tar.gz
-tar xvf master.tar.gz && rm -f master.tar.gz
+wget -O webox-alpine.tar.gz "https://github.com/rehiy/webox-alpine/archive/${WEBOX_ALPINE_REF}.tar.gz"
+mkdir webox-alpine
+tar xzf webox-alpine.tar.gz -C webox-alpine --strip-components=1
 
-cd webox-alpine-master
+cd webox-alpine
 sh install wkit-container crond
 
 cd /tmp
